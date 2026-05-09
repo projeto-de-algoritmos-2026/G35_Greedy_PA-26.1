@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interval Scheduling</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+</head>
+<body>
+
+<div>
+    <h1>Controle de Uso</h1>
+    <p>Insira os horários desejados</p>
+
+    <form method="POST" action="/">
+        <div>
+            <label for="nome">Nome do Aluno:</label>
+            <input type="text" id="nome" name="nome" placeholder="Ex: Henrique" required>
+        </div>
+        <div>
+            <label for="inicio">Início (HH:MM):</label>
+            <input type="time" id="inicio" name="inicio" required>
+        </div>
+        <div>
+            <label for="fim">Término (HH:MM):</label>
+            <input type="time" id="fim" name="fim" required>
+        </div>
+        <button type="submit">Agendar</button>
+    </form>
+
+    <div>
+
+        <div>
+            <h2>Todos os Pedidos ({{ todos_pedidos|length }})</h2>
+            <ul>
+
+                {% for pedido in todos_pedidos %}
+                    <li><strong>{{ pedido.nome }}</strong><br> {{ pedido.inicio }} às {{ pedido.fim }}</li>
+                {% else %}
+                    <li>Nenhum pedido registrado ainda.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div>
+            <h2>Grade Aprovada ({{ aprovados|length }})</h2>
+            <ul>
+                {% for aprovado in aprovados %}
+                    <li><strong>{{ aprovado.nome }}</strong><br> {{ aprovado.inicio }} às {{ aprovado.fim }}</li>
+                {% else %}
+                    <li>Grade vazia.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
