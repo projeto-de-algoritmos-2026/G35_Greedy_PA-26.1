@@ -12,6 +12,14 @@
         <h2>Novo Agendamento</h2>
         <p>Preencha os dados para solicitar um horário no aparelho.</p>
 
+        {% if erro %}
+            <div class="alerta-erro">
+                {{ erro }}
+            </div>
+        {% endif %}
+
+        <form method="POST" action="/">
+
         <form method="POST" action="/">
             <div class="form-group">
                 <label for="nome">Nome do Aluno:</label>

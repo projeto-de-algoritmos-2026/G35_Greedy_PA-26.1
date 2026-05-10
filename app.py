@@ -21,6 +21,7 @@ def calcular_posicao_css(hora_str):
 
 @app.route('/', methods=['GET', 'POST'])
 def index():
+    erro = None
     if request.method == 'POST':
         nome = request.form.get('nome')
         inicio = request.form.get('inicio')
@@ -29,20 +30,23 @@ def index():
         
         if nome and inicio and fim and maquina:
 
-            inicio_min = calcular_posicao_css(inicio)
-            fim_min = calcular_posicao_css(fim)
-
-            inicio_min = max(360, min(inicio_min, 1320))
-            fim_min = max(360, min(fim_min, 1320))
-
-            css_left = ((inicio_min - 360) / 960) * 100
-            css_width = ((fim_min - inicio_min) / 960) * 100
-            
-            nova_solicitacao = Solicitacao(
-                nome=nome, inicio=inicio, fim=fim, maquina=maquina,
-                css_left=css_left, css_width=css_width
-            )
-            banco_de_pedidos.append(nova_solicitacao)
+            if fim <= inicio:
+                erro = f"Erro ao agendar {nome}: O horário de término ({fim}) deve ser maior que o de início ({inicio})."
+            else:
+                inicio_min = calcular_posicao_css(inicio)
+                fim_min = calcular_posicao_css(fim)
+                
+                inicio_min = max(360, min(inicio_min, 1320))
+                fim_min = max(360, min(fim_min, 1320))
+                
+                css_left = ((inicio_min - 360) / 960) * 100
+                css_width = ((fim_min - inicio_min) / 960) * 100
+                
+                nova_solicitacao = Solicitacao(
+                    nome=nome, inicio=inicio, fim=fim, maquina=maquina,
+                    css_left=css_left, css_width=css_width
+                )
+                banco_de_pedidos.append(nova_solicitacao)
 
     grade_por_maquina = {}
     todos_rejeitados = []
@@ -61,7 +65,8 @@ def index():
                            maquinas=MAQUINAS, 
                            grade_por_maquina=grade_por_maquina, 
                            todos_rejeitados=todos_rejeitados,
-                           horas_regua=horas_regua)
+                           horas_regua=horas_regua,
+                           erro=erro)
 
 if __name__ == '__main__':
     app.run(debug=True)
