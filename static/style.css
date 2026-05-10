@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+* { 
+    box-sizing: border-box; 
+}
+
+body { 
+    display: flex; 
+    height: 100vh; 
+    margin: 0; 
+    font-family: "Montserrat", sans-serif; 
+    background: #f0f2f5; 
+    color: #333;
+}
+
+.sidebar { 
+    width: 320px; 
+    background: white; 
+    padding: 25px; 
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1); 
+    z-index: 10; 
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 { 
+    margin-top: 0; 
+    color: #2c3e50; 
+    font-size: 22px; 
+}
+
+.sidebar p { 
+    font-size: 14px; 
+    color: #7f8c8d; 
+    margin-bottom: 20px; 
+}
+
+.form-group { 
+    margin-bottom: 15px; 
+}
+
+label { 
+    display: block; 
+    font-weight: bold; 
+    margin-bottom: 5px; 
+    font-size: 13px; 
+}
+
+input, select { 
+    width: 100%; 
+    padding: 10px; 
+    border: 1px solid #ccc; 
+    border-radius: 4px; 
+    font-size: 14px; 
+}
+
+button { 
+    width: 100%; 
+    padding: 12px; 
+    background-color: #3498db; 
+    color: white; border: none; 
+    border-radius: 4px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    margin-top: 10px; 
+}
+
+button:hover { 
+    background-color: #2980b9; 
+}
+
+.content { 
+    flex: 1; 
+    padding: 30px; 
+    overflow-y: auto; 
+}
+.content h1 { 
+    color: #2c3e50; 
+    margin-top: 0; 
+    margin-bottom: 30px; 
+}
+
+.grade {
+    background: white;
+    padding: 20px 30px 20px 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.grade-linha {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px dashed #ecf0f1;
+    padding: 12px 0;
+}
+
+.eixo-y {
+    width: 160px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #34495e;
+    text-align: right;
+    padding-right: 20px;
+    flex-shrink: 0;
+}
+
+.eixo-y.empty {
+    border: none;
+}
+
+.timeline {
+    flex: 1;
+    position: relative;
+    height: 40px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    background-image: linear-gradient(to right, #ecf0f1 1px, transparent 1px);
+    background-size: 6.25% 100%;
+}
+
+.agendamento { 
+    position: absolute; 
+    height: 100%; 
+    color: white;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 12px; 
+    font-weight: bold; 
+    border-radius: 4px; 
+    white-space: nowrap; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform 0.2s, filter 0.2s;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.agendamento:hover { 
+    transform: scale(1.02);
+    z-index: 2;
+    filter: brightness(0.85);
+}
+
+.agendamento:nth-child(5n+1) { 
+    background: #3498db;
+    border: 1px solid #2980b9; 
+} 
+
+.agendamento:nth-child(5n+2) { 
+    background: #e67e22;
+    border: 1px solid #d35400; 
+} 
+
+.agendamento:nth-child(5n+3) { 
+    background: #9b59b6;
+    border: 1px solid #8e44ad; 
+} 
+
+.agendamento:nth-child(5n+4) { 
+    background: #1abc9c;
+    border: 1px solid #16a085; 
+} 
+
+.agendamento:nth-child(5n+5) { 
+    background: #e74c3c;
+    border: 1px solid #c0392b; 
+}
+
+.eixo-x {
+    border-bottom: none;
+    padding-top: 15px;
+    padding-bottom: 0;
+}
+
+.regua {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+}
+
+.marcador-hora {
+    font-size: 12px;
+    color: #7f8c8d;
+    transform: translateX(-50%);
+}
+
+.rejeitados-container {
+    margin-top: 30px;
+    background: white;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.rejeitados-container h2 {
+    margin-top: 0;
+    color: #e74c3c;
+    font-size: 18px;
+    border-bottom: 2px solid #f9ebea;
+    padding-bottom: 10px;
+}
+
+.tabela-rejeitados {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.tabela-rejeitados th, .tabela-rejeitados td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #ecf0f1;
+    font-size: 14px;
+}
+
+.tabela-rejeitados th {
+    background-color: #f8f9fa;
+    color: #7f8c8d;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.tabela-rejeitados tbody tr:hover {
+    background-color: #fcfcfc;
+}
+
+.erro {
+    background: #fadbd8;
+    color: #c0392b;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}

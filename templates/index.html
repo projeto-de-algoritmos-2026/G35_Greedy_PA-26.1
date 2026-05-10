@@ -3,58 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interval Scheduling</title>
+    <title>Otimizador de Intervalos</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    
 </head>
 <body>
 
-<div>
-    <h1>Controle de Uso</h1>
-    <p>Insira os horários desejados</p>
+    <div class="sidebar">
+        <h2>Novo Agendamento</h2>
+        <p>Preencha os dados para solicitar um horário no aparelho.</p>
 
-    <form method="POST" action="/">
-        <div>
-            <label for="nome">Nome do Aluno:</label>
-            <input type="text" id="nome" name="nome" placeholder="Ex: Henrique" required>
-        </div>
-        <div>
-            <label for="inicio">Início (HH:MM):</label>
-            <input type="time" id="inicio" name="inicio" required>
-        </div>
-        <div>
-            <label for="fim">Término (HH:MM):</label>
-            <input type="time" id="fim" name="fim" required>
-        </div>
-        <button type="submit">Agendar</button>
-    </form>
+        <form method="POST" action="/">
+            <div class="form-group">
+                <label for="nome">Nome do Aluno:</label>
+                <input type="text" id="nome" name="nome" placeholder="Nome" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="maquina">Aparelho:</label>
+                <select id="maquina" name="maquina" required>
+                    {% for maq in maquinas %}
+                        <option value="{{ maq }}">{{ maq }}</option>
+                    {% endfor %}
+                </select>
+            </div>
 
-    <div>
+            <div class="form-group">
+                <label for="inicio">Início:</label>
+                <input type="time" id="inicio" name="inicio" min="06:00" max="22:00" required>
+            </div>
 
-        <div>
-            <h2>Todos os Pedidos ({{ todos_pedidos|length }})</h2>
-            <ul>
+            <div class="form-group">
+                <label for="fim">Término:</label>
+                <input type="time" id="fim" name="fim" min="06:00" max="22:00" required>
+            </div>
 
-                {% for pedido in todos_pedidos %}
-                    <li><strong>{{ pedido.nome }}</strong><br> {{ pedido.inicio }} às {{ pedido.fim }}</li>
-                {% else %}
-                    <li>Nenhum pedido registrado ainda.</li>
-                {% endfor %}
-            </ul>
-        </div>
-
-        <div>
-            <h2>Grade Aprovada ({{ aprovados|length }})</h2>
-            <ul>
-                {% for aprovado in aprovados %}
-                    <li><strong>{{ aprovado.nome }}</strong><br> {{ aprovado.inicio }} às {{ aprovado.fim }}</li>
-                {% else %}
-                    <li>Grade vazia.</li>
-                {% endfor %}
-            </ul>
-        </div>
+            <button type="submit">Solicitar Horário</button>
+        </form>
     </div>
-</div>
+
+    <div class="content">
+        <h1>Grade de Horários</h1>
+
+        <div class="grade">
+            {% for maquina in maquinas %}
+                <div class="grade-linha">
+                    <div class="eixo-y">{{ maquina }}</div>
+                    
+                    <div class="timeline">
+                        {% for req in grade_por_maquina[maquina] %}
+                            <div class="agendamento" 
+                                 style="left: {{ req.css_left }}%; width: {{ req.css_width }}%;"
+                                 title="{{ req.nome }} ({{ req.inicio }} - {{ req.fim }})">
+                                {{ req.nome }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+
+            <div class="grade-linha eixo-x">
+                <div class="eixo-y empty"></div>
+                <div class="regua">
+                    {% for hora in horas_regua %}
+                        <div class="marcador-hora">{{ "%02d" | format(hora) }}:00</div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+        </div>
+        {% if todos_rejeitados %}
+        <div class="rejeitados-container">
+            <h2>Conflitos</h2>
+            <table class="tabela-rejeitados">
+                <thead>
+                    <tr>
+                        <th>Aluno</th>
+                        <th>Aparelho</th>
+                        <th>Início</th>
+                        <th>Término</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for req in todos_rejeitados %}
+                    <tr>
+                        <td><strong>{{ req.nome }}</strong></td>
+                        <td>{{ req.maquina }}</td>
+                        <td>{{ req.inicio }}</td>
+                        <td>{{ req.fim }}</td>
+                        <td><span class="erro">Conflito de Horário</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </div>
 
 </body>
 </html>
