@@ -10,7 +10,7 @@ Conteúdo da Disciplina: Algoritmos Ambiciosos<br>
 
 ## Vídeo de Apresentação
 
-* 
+* https://youtu.be/pke_R6fZp-U
 
 ## Sobre 
 
