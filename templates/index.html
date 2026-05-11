@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Otimizador de Intervalos</title>
+    <title>Gestão de Laboratórios</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
     <div class="sidebar">
-        <h2>Novo Agendamento</h2>
-        <p>Preencha os dados para solicitar um horário no aparelho.</p>
+        <h2>Nova Reserva</h2>
+        <p>Preencha os dados para solicitar um horário de utilização do laboratório.</p>
 
         {% if erro %}
             <div class="alerta-erro">
@@ -27,10 +27,10 @@
             </div>
             
             <div class="form-group">
-                <label for="maquina">Aparelho:</label>
-                <select id="maquina" name="maquina" required>
-                    {% for maq in maquinas %}
-                        <option value="{{ maq }}">{{ maq }}</option>
+                <label for="laboratorio">Laboratório:</label>
+                <select id="laboratorio" name="laboratorio" required>
+                    {% for lab in laboratorios %}
+                        <option value="{{ lab }}">{{ lab }}</option>
                     {% endfor %}
                 </select>
             </div>
@@ -45,26 +45,36 @@
                 <input type="time" id="fim" name="fim" min="06:00" max="22:00" required>
             </div>
 
-            <button type="submit">Solicitar Horário</button>
+            <button type="submit">Solicitar Reserva</button>
         </form>
+
+        <form method="POST" action="{{ url_for('limpar') }}" style="margin-top: 25px;">
+            <button type="submit" class="btn-limpar" onclick="return confirm('Tem certeza que deseja apagar todos os registros?');">
+                Limpar
+            </button>
+        </form>
+
     </div>
 
     <div class="content">
-        <h1>Grade de Horários</h1>
+        <h1>Grade de Reservas</h1>
 
         <div class="grade">
-            {% for maquina in maquinas %}
+            {% for lab in laboratorios %}
                 <div class="grade-linha">
-                    <div class="eixo-y">{{ maquina }}</div>
+                    <div class="eixo-y">{{ lab }}</div>
                     
                     <div class="timeline">
-                        {% for req in grade_por_maquina[maquina] %}
-                            <div class="agendamento" 
-                                 style="left: {{ req.css_left }}%; width: {{ req.css_width }}%;"
-                                 title="{{ req.nome }} ({{ req.inicio }} - {{ req.fim }})">
-                                {{ req.nome }}
-                            </div>
-                        {% endfor %}
+                        {% for req in grade_por_lab[lab] %}
+                        <div class="agendamento" 
+                             style="left: {{ req.css_left }}%; width: {{ req.css_width }}%;"
+                             title="{{ req.nome }} ({{ req.inicio }} - {{ req.fim }})">
+                            <span class="nome-agendamento">{{ req.nome }}</span>
+                            <form method="POST" action="{{ url_for('deletar', id_solicitacao=req.id) }}" class="form-deletar">
+                                <button type="submit" class="btn-deletar" title="Remover">&times;</button>
+                            </form>
+                        </div>
+                    {% endfor %}
                     </div>
                 </div>
             {% endfor %}
@@ -81,15 +91,16 @@
         </div>
         {% if todos_rejeitados %}
         <div class="rejeitados-container">
-            <h2>Conflitos</h2>
+            <h2>Reservas não Encaixadas</h2>
             <table class="tabela-rejeitados">
                 <thead>
                     <tr>
                         <th>Aluno</th>
-                        <th>Aparelho</th>
+                        <th>Laboratório</th>
                         <th>Início</th>
                         <th>Término</th>
                         <th>Status</th>
+                        <th>Ação</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -99,7 +110,12 @@
                         <td>{{ req.maquina }}</td>
                         <td>{{ req.inicio }}</td>
                         <td>{{ req.fim }}</td>
-                        <td><span class="erro">Conflito de Horário</span></td>
+                        <td><span class="erro">Indisponível</span></td>
+                        <td>
+                            <form method="POST" action="{{ url_for('deletar', id_solicitacao=req.id) }}">
+                                <button type="submit" class="btn-deletar-tabela">Excluir</button>
+                            </form>
+                        </td>
                     </tr>
                     {% endfor %}
                 </tbody>
